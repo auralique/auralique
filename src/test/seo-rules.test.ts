@@ -47,6 +47,6 @@ describe("Content URLs", () => {
     expect(paths).toContain("/services/branding-and-creative-design");
     expect(paths).toContain("/work/dignite-store");
     expect(paths).toHaveLength(18);
-    expect(new Set(paths).size).toBe(14);
+    expect(new Set(paths).size).toBe(18);
   });
 });
