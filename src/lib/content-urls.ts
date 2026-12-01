@@ -10,6 +10,10 @@ export const blogSlugs: Record<string, string> = {
   "shopify-store-optimisation-beauty": "shopify-store-optimisation-for-beauty-brands",
   "email-marketing-beauty-klaviyo": "email-marketing-for-beauty-brands",
   "marketing-beauty-brand-shopify-amazon-wholesale": "marketing-a-beauty-brand-across-multiple-channels",
+  "beauty-product-photography-ecommerce": "beauty-product-photography-for-ecommerce",
+  "google-shopping-seo-beauty-brands": "google-shopping-and-seo-for-beauty-brands",
+  "paid-social-ads-skincare-brands": "paid-social-advertising-for-skincare-brands",
+  "launching-a-new-beauty-product-online": "how-to-launch-a-new-beauty-product-online",
 };
 export const serviceSlugs = [
   "ecommerce-development-and-management",
