@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 function BlogCard({ article, index, onOpen }: { article: JournalArticle; index: number; onOpen: (a: JournalArticle) => void }) {
   return (
     <article onClick={(event) => { if (window.innerWidth < 768 && !(event.target as HTMLElement).closest('summary, a, button')) onOpen(article); }} className="journal-card group flex flex-col rounded-2xl border border-border bg-background p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-lg hover:shadow-primary/10 md:p-10">
+      {article.image && <img src={article.image.src} alt={article.image.alt} width={1376} height={768} loading="lazy" className="mb-6 aspect-video w-full rounded-xl object-cover" />}
       <div className="flex items-center justify-between gap-4">
         <span className="eyebrow text-primary">{article.category}</span>
         <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -79,6 +80,7 @@ function BlogModal({ article, onClose, onRelated }: { article: JournalArticle; o
         </div>
 
         <div className="article-scroll min-h-0 overflow-y-auto px-6 py-8 md:px-12 md:py-10">
+          {article.image && <img src={article.image.src} alt={article.image.alt} width={1376} height={768} className="mb-8 aspect-video w-full rounded-2xl object-cover" />}
           <h1 className="display text-3xl leading-tight text-plum md:text-4xl">{article.title}</h1>
           <div className="my-8 h-px bg-border" aria-hidden />
           <div className="space-y-5 text-[1.05rem] leading-relaxed text-foreground/85">

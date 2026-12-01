@@ -14,6 +14,7 @@ export const blogSlugs: Record<string, string> = {
   "google-shopping-seo-beauty-brands": "google-shopping-and-seo-for-beauty-brands",
   "paid-social-ads-skincare-brands": "paid-social-advertising-for-skincare-brands",
   "launching-a-new-beauty-product-online": "how-to-launch-a-new-beauty-product-online",
+  "choose-shopify-dev-partners": "how-to-choose-shopify-dev-partners",
 };
 export const serviceSlugs = [
   "ecommerce-development-and-management",

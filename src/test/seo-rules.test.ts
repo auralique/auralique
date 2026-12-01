@@ -16,7 +16,7 @@ describe("SEO and conversion rules", () => {
   it("does not publish fabricated ratings, customers or business locations", () => {
     const json = JSON.stringify(structuredData);
     for (const key of ['"aggregateRating"', '"review"', '"address"', '"telephone"']) expect(json).not.toContain(key);
-    expect(structuredData["@graph"].filter((node) => node["@type"] === "Article")).toHaveLength(8);
+    expect(structuredData["@graph"].filter((node) => node["@type"] === "Article")).toHaveLength(9);
   });
   it("lists only the official profile URLs the owner supplied", () => {
     const organization = structuredData["@graph"][0] as { "@type"?: string; sameAs?: string[] };
@@ -46,7 +46,7 @@ describe("Content URLs", () => {
     expect(paths).toContain("/blog/how-to-grow-a-skincare-brand-online");
     expect(paths).toContain("/services/branding-and-creative-design");
     expect(paths).toContain("/work/dignite-store");
-    expect(paths).toHaveLength(18);
-    expect(new Set(paths).size).toBe(18);
+    expect(paths).toHaveLength(19);
+    expect(new Set(paths).size).toBe(19);
   });
 });

@@ -1,3 +1,5 @@
+import shopifyDevPartnersImage from "@/assets/journal/shopify-dev-partners.png.asset.json";
+
 export type JournalBlock =
   | { type: "paragraph"; text: string }
   | { type: "heading"; text: string }
@@ -9,6 +11,7 @@ export interface JournalArticle {
   title: string;
   excerpt: string;
   readingTime: string;
+  image?: { src: string; alt: string };
   primaryKeyword: string;
   body: JournalBlock[];
   closing: string;
@@ -285,6 +288,102 @@ export const journalArticles: JournalArticle[] = [
     related: [
       { label: "Growth strategy & conversion optimisation", href: "#services" },
       { label: "Email marketing & customer retention", href: "#services" },
+      { label: "Book a strategy call", href: "#contact" },
+    ],
+  },
+  {
+    id: "choose-shopify-dev-partners",
+    category: "Shopify Development",
+    title: "How to Choose Shopify Dev Partners That Actually Grow Your Store",
+    primaryKeyword: "Shopify dev partners",
+    excerpt: "How to pick a Shopify development partner that treats your store like a sales engine — revenue goals, case-study metrics, CRO process, analytics, app bloat and pricing.",
+    readingTime: "8 min read",
+    image: { src: shopifyDevPartnersImage.url, alt: "How to Choose Shopify Dev Partners That Actually Grow Your Store — revenue-focused growth" },
+    body: [
+      { type: "paragraph", text: "The Shopify dev partners that actually move your revenue are the ones who treat your site like a sales engine, not a design portfolio. You’re looking for teams who talk about conversion rate, average order value (AOV), lifetime value (LTV) and payback period before they talk about gradients and animations." },
+      { type: "paragraph", text: "That matters because a “pretty” theme that loads slowly, breaks your tracking or buries your add‑to‑cart button will quietly drain thousands in lost sales. The right partner will prove their impact with numbers, keep your tech stack lean, and ship fast, measurable experiments that grow your store month after month." },
+      { type: "heading", text: "1. Start with your revenue goals, not a feature wish‑list" },
+      { type: "paragraph", text: "Before you even speak to Shopify dev partners, decide what you actually want to change in your business. Most founders show up saying “we need a redesign” when what they really need is “+1% conversion” or “+15% AOV.” Write down targets like:" },
+      { type: "list", items: [
+        { text: "“Increase mobile conversion from 1.2% to 2% in six months.”" },
+        { text: "“Lift AOV from $48 to $60 without hurting conversion.”" },
+        { text: "“Cut page load time on PDPs from 5 seconds to under 2 seconds.”" },
+      ] },
+      { type: "paragraph", text: "Tip: If a partner can’t immediately explain what dev work they’d do to hit those numbers, or they push you into a big redesign without a performance hypothesis, they’re not growth‑minded." },
+      { type: "heading", text: "2. Check their case studies for hard metrics, not just screenshots" },
+      { type: "paragraph", text: "Strong Shopify dev partners show results as numbers, not just pretty homepage shots. When you review their site or slide deck, look for specific, measurable outcomes. You want language like:" },
+      { type: "list", items: [
+        { text: "“+32% checkout completion after reworking cart + checkout flow.”" },
+        { text: "“+18% AOV after bundling and upsell implementation.”" },
+        { text: "“–40% page load time, +0.7pp conversion rate.”" },
+      ] },
+      { type: "paragraph", text: "Ask for at least two case studies for businesses similar to yours (DTC, AOV range, traffic level, beauty vs apparel, etc.)." },
+      { type: "paragraph", text: "Tip: If all you see are before/after visuals with no mention of conversion rate, revenue, AOV, or LTV, assume growth was never measured—or never improved." },
+      { type: "heading", text: "3. Ask how they diagnose your store before proposing work" },
+      { type: "paragraph", text: "A serious partner will not pitch a scope after glancing at your homepage. They should want to run a quick but structured audit across UX, performance, analytics and funnel. Ask them to walk you through what they’d review:" },
+      { type: "list", items: [
+        { lead: "Analytics:", text: "Key funnels, device split, top drop‑off steps, returning vs new." },
+        { lead: "UX:", text: "PDP hierarchy, cart clarity, navigation, search, merchandising." },
+        { lead: "Tech:", text: "Apps, theme bloat, speed, code quality, tracking setup." },
+      ] },
+      { type: "paragraph", text: "Tip: In your first call, notice whether they’re asking questions about your numbers (“What’s your current mobile CR?”) or just your mood (“Are you happy with the design?”). The former is a growth partner." },
+      { type: "heading", text: "4. Probe their experimentation and CRO process" },
+      { type: "paragraph", text: "Growth comes from testing, not guessing. Your dev partner should have a clear process for proposing, prioritising and measuring experiments instead of shipping one big redesign every 18 months. Ask very specific questions:" },
+      { type: "list", items: [
+        { text: "“How do you decide what to ship first?”" },
+        { text: "“How do you set up and measure A/B tests on Shopify?”" },
+        { text: "“How often do you deploy changes for brands like ours?”" },
+      ] },
+      { type: "paragraph", text: "Look for talk of hypotheses, split tests, control vs variant, statistical confidence, and post‑test analysis." },
+      { type: "paragraph", text: "Tip: If their process is “we redesign, then we see what happens in the next few months,” you’ll be paying for faith, not experiments." },
+      { type: "heading", text: "5. Make sure they understand eCommerce analytics, not just code" },
+      { type: "paragraph", text: "You don’t need your partner to be a full analytics agency, but they must understand how to track and interpret performance. Otherwise, you can’t reliably link their work to your revenue. On a call, have them explain how they would:" },
+      { type: "list", items: [
+        { text: "Fix or validate your conversion tracking (Shopify, Google Analytics 4, Meta, Klaviyo, etc.)." },
+        { text: "Monitor funnel performance after a deployment." },
+        { text: "Attribute results when multiple changes go live." },
+      ] },
+      { type: "paragraph", text: "Tip: Ask them to open an example report or dashboard they use for another client (scrubbed of sensitive data). If they can’t show you a standard way they monitor impact, they probably don’t." },
+      { type: "heading", text: "6. Evaluate their approach to tech stack and app bloat" },
+      { type: "paragraph", text: "Too many Shopify stores crawl under the weight of 30+ apps and heavy themes. A growth‑oriented partner will aim to simplify, not endlessly add plugins. Ask questions like:" },
+      { type: "list", items: [
+        { text: "“How do you decide when to build custom vs install an app?”" },
+        { text: "“How do you measure the speed impact of each new feature?”" },
+        { text: "“What’s your process for cleaning up unused code and apps?”" },
+      ] },
+      { type: "paragraph", text: "You’re listening for a bias toward fewer, better tools, and for answers involving Core Web Vitals, bundle size, and theme performance." },
+      { type: "paragraph", text: "Tip: If their portfolio themes are animation‑heavy and they shrug off speed concerns, expect slower pages, lower conversion, and higher paid media costs." },
+      { type: "heading", text: "7. Test their communication style and project structure" },
+      { type: "paragraph", text: "Even the best devs will stall your growth if they disappear for weeks or miss launch windows for key campaigns. You want a team that communicates clearly, ships in small batches, and aligns roadmaps with your trading calendar. Ask them:" },
+      { type: "list", items: [
+        { text: "“How often will we meet, and who will I talk to day‑to‑day?”" },
+        { text: "“What does a typical 90‑day roadmap look like?”" },
+        { text: "“How do you handle urgent fixes during a launch or promo?”" },
+      ] },
+      { type: "paragraph", text: "Look for a mix of recurring check‑ins, shared roadmaps (Notion, Asana, ClickUp), and clear SLAs for bug fixes." },
+      { type: "paragraph", text: "Tip: Use a paid discovery or a small fixed‑fee sprint as a test run. You’ll quickly see how they handle communication, deadlines and feedback before committing to a long‑term retainer." },
+      { type: "heading", text: "8. Align pricing with outcomes and time horizons" },
+      { type: "paragraph", text: "There’s no single right pricing model, but you should understand what you’re really buying. Is it hours, outputs, or ongoing optimisation? Common models you’ll see:" },
+      { type: "list", items: [
+        { lead: "Project‑based:", text: "Best for migrations and big theme builds; less good for ongoing CRO." },
+        { lead: "Retainer:", text: "Good for continuous testing and incremental improvements." },
+        { lead: "Hybrid:", text: "A fixed build plus a smaller, ongoing optimisation retainer." },
+      ] },
+      { type: "paragraph", text: "Ask what a realistic ROI window looks like for the work they propose." },
+      { type: "paragraph", text: "Tip: If a partner promises instant payback from a full rebuild but can’t show examples where their work paid for itself within 3–9 months, treat that as a red flag." },
+      { type: "heading", text: "Frequently asked questions" },
+      { type: "list", items: [
+        { lead: "How much do good Shopify dev partners cost?", text: "For serious work that moves revenue, expect from roughly $5k–$30k for a full build or migration, and $3k–$15k per month for ongoing optimisation, depending on scope and complexity. If you’re spending five figures a month on ads, under‑investing in your store dev is usually a false economy." },
+        { lead: "What should I prepare before talking to Shopify dev partners?", text: "Have your basic numbers ready: traffic, revenue, conversion rate, AOV, and top channels. Add any upcoming launches or promos, plus 2–3 frustrations about your current store—this helps good partners turn the conversation straight to impact." },
+        { lead: "How do I know if a Shopify dev partner is actually good?", text: "Look for proof of impact (case studies with metrics), a clear audit and experimentation process, and comfort in talking about analytics. If they ask a lot of questions about your customers, traffic and funnel—and fewer about fonts—you’re probably in better hands." },
+        { lead: "How long before I see results from Shopify development work?", text: "Speed and UX fixes can shift performance within weeks, while full redesigns or complex builds take longer. As a rule of thumb, you should see at least directional improvements in key metrics within the first 60–90 days of working together." },
+        { lead: "Should I hire an in‑house developer instead of an agency?", text: "In‑house can work if you have enough ongoing work and a clear roadmap, but you’ll still need CRO, design and analytics support around them. Many brands use an agency to set up the growth system and handle complex projects, with in‑house devs handling smaller day‑to‑day changes over time." },
+      ] },
+    ],
+    closing: "Choose the partner who asks about your numbers before your fonts — and proves their impact in revenue.",
+    related: [
+      { label: "E-commerce development & management", href: "#services" },
+      { label: "Growth strategy & conversion optimisation", href: "#services" },
       { label: "Book a strategy call", href: "#contact" },
     ],
   },
