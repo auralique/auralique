@@ -26,3 +26,8 @@ Search Console reports the submitted sitemap as pending with zero errors and zer
 - [x] Publish the official email (hello@auralique.agency) and LinkedIn company page in Contact, footer and structured data.
 
 Instagram remains a placeholder link (instagram.com) by the owner's choice; the official profile address was not provided.
+# Bachs payments
+- [x] Order storage, checkout form, Bachs hosted checkout, verified payment notices and payment status page (test mode).
+- [ ] Load the owner's NGN/USD price list into the package table — waits on the list.
+- [ ] Add the Bachs test key and webhook signing secret — waits on the owner creating them.
+- [ ] Run the sandbox payment tests from the brief — waits on the key.

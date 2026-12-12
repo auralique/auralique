@@ -1,4 +1,4 @@
-import { useLocation } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Plus, Mail, Instagram, Linkedin } from "lucide-react";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Header } from "@/components/site/Header";
@@ -334,7 +334,7 @@ export function HomePage() {
           </div>
           <nav aria-label="Footer" className="md:col-span-2">
             <p className="eyebrow mb-4 text-secondary">Navigate</p>
-            <ul className="space-y-2 text-sm text-plum-foreground/80">{nav.map((n) => <li key={n.href}><a href={n.href} className="hover:text-plum-foreground">{n.label}</a></li>)}</ul>
+            <ul className="space-y-2 text-sm text-plum-foreground/80">{nav.map((n) => <li key={n.href}><a href={n.href} className="hover:text-plum-foreground">{n.label}</a></li>)}<li><Link to="/checkout" className="hover:text-plum-foreground">Make a Payment</Link></li></ul>
           </nav>
           <div className="md:col-span-3">
             <p className="eyebrow mb-4 text-secondary">Services</p>
