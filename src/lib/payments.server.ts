@@ -15,7 +15,7 @@ const notConfigured = "Online payment isn't switched on yet. Your order is saved
 // The key prefix picks the environment (docs: sandbox-api for sk_sandbox_, api for sk_live_).
 // Live keys stay refused until BACHS_ALLOW_LIVE is set, after sandbox testing passes.
 function bachsConfig(): { baseUrl: string; key: string } | Failure {
-  const key = process.env["BACHS_API_KEY"];
+  const key = process.env["BACHS_API_KEY"] ?? process.env["BACH_API_KEY"];
   if (!key) return { error: notConfigured };
   if (key.startsWith("sk_sandbox_")) return { baseUrl: "https://sandbox-api.bachs.io", key };
   if (key.startsWith("sk_live_") && process.env["BACHS_ALLOW_LIVE"] === "true") return { baseUrl: "https://api.bachs.io", key };
