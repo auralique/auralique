@@ -5,9 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { AlertCircle, ArrowRight, Loader2, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SummaryRow } from "@/components/site/PaymentShell";
-import { services } from "@/lib/content";
-import { serviceSlugs } from "@/lib/content-urls";
-import { currencies, formatMoney, orderInputSchema, paymentMethodsLabel, type Currency, type OrderInput } from "@/lib/payments";
+import { checkoutServices, offeredCurrencies, formatMoney, orderInputSchema, paymentMethodsLabel, type Currency, type OrderInput } from "@/lib/payments";
 import { submitOrder } from "@/lib/payments.functions";
 import { cn } from "@/lib/utils";
 
@@ -21,7 +19,7 @@ const label = "eyebrow mb-2 block text-muted-foreground";
 
 export function CheckoutForm() {
   const [mode, setMode] = useState<Mode>("fixed");
-  const [currency, setCurrency] = useState<Currency>("NGN");
+  const [currency, setCurrency] = useState<Currency>(offeredCurrencies[0]);
   const [f, setF] = useState<Fields>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [review, setReview] = useState<OrderInput | null>(null);
@@ -44,8 +42,7 @@ export function CheckoutForm() {
   const activeMode: Mode = hasPackages ? mode : "custom";
   const priceOf = (p: (typeof all)[number]) => (currency === "NGN" ? p.price_ngn : p.price_usd);
   const serviceOptions = useMemo(
-    () => services.map((s, i) => ({ slug: serviceSlugs[i] ?? "", title: s.title }))
-      .filter((s) => activeMode === "custom" || all.some((p) => p.service_slug === s.slug)),
+    () => checkoutServices.filter((s) => activeMode === "custom" || all.some((p) => p.service_slug === s.slug)),
     [activeMode, all],
   );
   const servicePackages = all.filter((p) => p.service_slug === f.serviceSlug);
@@ -151,12 +148,12 @@ export function CheckoutForm() {
         <div><label htmlFor="co-email" className={label}>Email address *</label><input id="co-email" type="email" value={f.email} onChange={set("email")} autoComplete="email" className={field} />{err("email")}</div>
         <div><label htmlFor="co-phone" className={label}>Phone number *</label><input id="co-phone" type="tel" value={f.phone} onChange={set("phone")} autoComplete="tel" placeholder="+234 801 234 5678" className={field} />{err("phone")}</div>
         <div>
-          <span id="co-currency-label" className={label}>Preferred currency *</span>
+          <span id="co-currency-label" className={label}>{offeredCurrencies.length > 1 ? "Preferred currency *" : "Currency"}</span>
           <div className="grid grid-cols-2 gap-2" role="group" aria-labelledby="co-currency-label">
-            {currencies.map((c) => (
+            {offeredCurrencies.map((c) => (
               <button key={c} type="button" aria-pressed={currency === c} onClick={() => { setCurrency(c); clear("packageId"); }}
                 className={cn("rounded-lg border px-4 py-3 text-sm font-semibold transition-colors", currency === c ? "border-primary bg-primary text-primary-foreground" : "border-border text-foreground hover:border-primary")}>
-                {c === "NGN" ? "NGN — Naira" : "USD — US Dollar"}
+                {({ NGN: "NGN — Naira", USD: "USD — US Dollar" } satisfies Record<Currency, string>)[c]}
               </button>
             ))}
           </div>
@@ -164,7 +161,7 @@ export function CheckoutForm() {
         </div>
         <div className={activeMode === "custom" ? "sm:col-span-2" : undefined}>
           <label htmlFor="co-service" className={label}>Service *</label>
-          <select id="co-service" value={f.serviceSlug} onChange={(e) => { setF((p) => ({ ...p, serviceSlug: e.target.value, packageId: "" })); clear("serviceSlug", "packageId"); }} className={field}>
+          <select id="co-service" value={f.serviceSlug} onChange={(e) => { const only = all.filter((p) => p.service_slug === e.target.value); setF((p) => ({ ...p, serviceSlug: e.target.value, packageId: only.length === 1 ? (only[0]?.id ?? "") : "" })); clear("serviceSlug", "packageId"); }} className={field}>
             <option value="" disabled>Select a service</option>
             {serviceOptions.map((s) => <option key={s.slug} value={s.slug}>{s.title}</option>)}
           </select>{err("serviceSlug")}

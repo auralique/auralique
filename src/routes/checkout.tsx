@@ -4,7 +4,7 @@ import { PaymentShell } from "@/components/site/PaymentShell";
 import { siteOrigin } from "@/lib/site-origin";
 
 const title = "Pay for a Service | AURALIQUE";
-const description = "Pay securely for an AURALIQUE service package in NGN or USD, or request a quotation for a custom project.";
+const description = "Pay securely for an AURALIQUE service package in USD, or request a quotation for a custom project.";
 
 export const Route = createFileRoute("/checkout")({
   staticData: { sitemap: false },

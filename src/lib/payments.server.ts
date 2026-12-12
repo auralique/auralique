@@ -2,10 +2,8 @@ import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Tables } from "@/integrations/supabase/types";
-import { services } from "@/lib/content";
-import { serviceSlugs } from "@/lib/content-urls";
 import { siteOrigin } from "@/lib/site-origin";
-import { corridorsFor, payableStatuses, type Currency, type OrderInput, type OrderStatus, type OrderView } from "./payments";
+import { checkoutServices, corridorsFor, payableStatuses, type Currency, type OrderInput, type OrderStatus, type OrderView } from "./payments";
 
 export type OrderRow = Tables<"orders">;
 type Failure = { error: string };
@@ -55,8 +53,7 @@ function newReference(): string {
 }
 
 export async function createOrder(input: OrderInput): Promise<OrderRow | Failure> {
-  const index = serviceSlugs.indexOf(input.serviceSlug);
-  const service = services[index];
+  const service = checkoutServices.find((s) => s.slug === input.serviceSlug);
   if (!service) return { error: "Please select a service." };
 
   let amount: number | null = null;
@@ -67,7 +64,7 @@ export async function createOrder(input: OrderInput): Promise<OrderRow | Failure
       .eq("id", input.packageId ?? "").eq("service_slug", input.serviceSlug).eq("active", true).maybeSingle();
     if (error) throw new Error(`Package lookup failed: ${error.message}`);
     // The price always comes from the price list, never from the browser.
-    amount = pkg ? (input.currency === "NGN" ? pkg.price_ngn : pkg.price_usd) : null;
+    amount = pkg ? (({ NGN: pkg.price_ngn, USD: pkg.price_usd } satisfies Record<Currency, number | null>)[input.currency]) : null;
     if (!pkg || amount === null) return { error: "That package isn't available in the selected currency." };
     packageName = pkg.name;
   }

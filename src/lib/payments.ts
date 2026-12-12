@@ -1,8 +1,18 @@
 import { z } from "zod";
+import { services } from "./content";
+import { serviceSlugs } from "./content-urls";
 
 // Client-safe payment rules shared by the checkout form, server functions and webhook.
 export const currencies = ["NGN", "USD"] as const;
 export type Currency = (typeof currencies)[number];
+// Currencies customers can choose at checkout. The wider list above stays for formatting.
+export const offeredCurrencies = ["USD"] as const satisfies readonly Currency[];
+
+// Everything that can be ordered: the website's services plus checkout-only ones.
+export const checkoutServices: { slug: string; title: string }[] = [
+  ...services.map((s, i) => ({ slug: serviceSlugs[i] ?? "", title: s.title })),
+  { slug: "consultation-audit", title: "Consultation / Audit of Existing Account" },
+];
 
 export type OrderStatus =
   | "quote_requested" | "awaiting_payment" | "pending" | "paid"
@@ -30,7 +40,7 @@ export const orderInputSchema = z
     phone: z.string().trim().regex(/^\+?[0-9][0-9 ()-]{6,19}$/, "Please enter a valid phone number, with country code"),
     serviceSlug: z.string().min(1, "Please select a service").max(100),
     packageId: z.string().uuid().optional(),
-    currency: z.enum(currencies),
+    currency: z.enum(offeredCurrencies),
     description: z.string().trim().max(2000, "Please keep this under 2,000 characters"),
     requestedAmount: z.string().regex(/^\d{1,10}(\.\d{1,2})?$/, "Enter an amount such as 1500 or 1500.00").optional(),
   })

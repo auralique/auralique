@@ -18,3 +18,5 @@
 - Service cards open per-service detail dialogs from structured detail data; the same detail content is server-rendered in native closed details on each card for crawlability.
 - Blog, service and case-study popups are URL-driven (/blog/$slug, /services/$slug, /work/$slug routes render the homepage with the matching modal open, via use-modal-route); slugs live in content-urls and are permanent, and the sitemap appends their paths, so the homepage stays one page while each item is SSR-indexable.
 - Payments run through Bachs hosted checkout: prices come from the service_packages table, orders are written only by server code, and only a signature-verified webhook event with the exact order amount marks an order paid — never the browser return.
+
+- Checkout offers only the currencies in `offeredCurrencies` and the services in `checkoutServices` (src/lib/payments.ts); the server schema enforces both, so hiding a currency in the form alone is never enough.

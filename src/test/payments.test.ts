@@ -55,14 +55,15 @@ describe("order payment status", () => {
 });
 
 describe("checkout input", () => {
-  const valid = { mode: "custom", name: "Ada Obi", email: "ada@example.com", phone: "+234 801 234 5678", serviceSlug: "performance-marketing", currency: "NGN", description: "Launch campaign for a new serum." };
+  const valid = { mode: "custom", name: "Ada Obi", email: "ada@example.com", phone: "+234 801 234 5678", serviceSlug: "performance-marketing", currency: "USD", description: "Launch campaign for a new serum." };
   it("offers NGN card and bank transfer, and USD card", () => {
     expect(corridorsFor("NGN")).toEqual(["NGN_CARD", "NGN_BANK_TRANSFER"]);
     expect(corridorsFor("USD")).toEqual(["USD_CARD"]);
   });
-  it("requires a package for fixed-price orders and only NGN or USD", () => {
+  it("requires a package for fixed-price orders and accepts USD only", () => {
     expect(orderInputSchema.safeParse(valid).success).toBe(true);
     expect(orderInputSchema.safeParse({ ...valid, mode: "fixed" }).success).toBe(false);
     expect(orderInputSchema.safeParse({ ...valid, currency: "GHS" }).success).toBe(false);
+    expect(orderInputSchema.safeParse({ ...valid, currency: "NGN" }).success).toBe(false);
   });
 });
