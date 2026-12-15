@@ -35,7 +35,7 @@ function Unavailable() {
 function copyFor(order: OrderView, cancelled: boolean): { title: string; text: string; tone: "good" | "wait" | "warn" } {
   switch (order.status) {
     case "paid": return { tone: "good", title: "Payment confirmed", text: "Thank you — your payment has been received and verified. We'll be in touch shortly to begin your project." };
-    case "quote_requested": return { tone: "wait", title: "Quote request received", text: "Thank you. We'll review your project and email you a confirmed quotation with a secure payment link. Nothing has been charged." };
+    case "quote_requested": return { tone: "wait", title: "Quote request received", text: "Thank you. We'll review your project and confirm the price in US dollars. Keep this page's link: once the price is confirmed, the secure payment button appears here. Nothing has been charged." };
     case "awaiting_payment": return { tone: "wait", title: "Your order is ready for payment", text: "Review the details below, then continue to the secure payment page." };
     case "pending": return cancelled
       ? { tone: "warn", title: "Checkout cancelled", text: "No payment was taken. You can continue the payment whenever you're ready." }

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Tables } from "@/integrations/supabase/types";
 import { siteOrigin } from "@/lib/site-origin";
-import { checkoutServices, corridorsFor, payableStatuses, type Currency, type OrderInput, type OrderStatus, type OrderView } from "./payments";
+import { checkoutServices, corridorsFor, payableStatuses, quotableStatuses, type Currency, type OrderInput, type OrderStatus, type OrderView, type QuoteRequestView } from "./payments";
 
 export type OrderRow = Tables<"orders">;
 type Failure = { error: string };
@@ -154,4 +154,35 @@ export async function checkoutUrlForOrder(order: OrderRow, origin: string): Prom
   }).eq("id", order.id).neq("status", "paid");
   if (error) throw new Error(`Order could not be linked to its checkout: ${error.message}`);
   return { url: session.checkout_url };
+}
+
+// Owner-only: callers must have verified the owner role before using these.
+export async function listCustomOrders(): Promise<QuoteRequestView[]> {
+  const { data, error } = await supabaseAdmin.from("orders").select()
+    .eq("kind", "custom").order("created_at", { ascending: false }).order("id").limit(200);
+  if (error) throw new Error(`Quote requests could not be loaded: ${error.message}`);
+  return data.map((o) => ({
+    id: o.id,
+    reference: o.reference,
+    token: o.access_token,
+    createdAt: o.created_at,
+    name: o.customer_name,
+    email: o.customer_email,
+    phone: o.customer_phone,
+    serviceTitle: o.service_title,
+    description: o.project_description,
+    currency: o.currency as Currency,
+    requestedAmount: o.requested_amount,
+    amount: o.amount,
+    status: o.status as OrderStatus,
+  }));
+}
+
+// Sets the confirmed price on a custom project and opens it for payment.
+export async function confirmQuote(orderId: string, amount: string): Promise<{ ok: true } | Failure> {
+  const { data, error } = await supabaseAdmin.from("orders")
+    .update({ amount: Number(amount), status: "awaiting_payment", status_detail: null, updated_at: new Date().toISOString() })
+    .eq("id", orderId).eq("kind", "custom").in("status", quotableStatuses).select("id");
+  if (error) throw new Error(`Quote could not be saved: ${error.message}`);
+  return data.length > 0 ? { ok: true } : { error: "This request can no longer be priced — the customer has already started paying." };
 }

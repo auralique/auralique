@@ -21,3 +21,4 @@
 
 - Checkout offers only the currencies in `offeredCurrencies` and the services in `checkoutServices` (src/lib/payments.ts); the server schema enforces both, so hiding a currency in the form alone is never enough.
 - Keep the paid audit checkout entry in BookingModal's selection stage beside the free strategy call, rather than standalone homepage or header audit buttons, so booking is the shared entry point.
+- Custom project prices are confirmed only by an owner on /owner (under src/routes/_authenticated): its server functions check has_role as the signed-in caller before touching orders, and owner access comes from the admin_emails list via the auth.users trigger, never from client code.

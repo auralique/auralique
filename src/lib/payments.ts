@@ -64,6 +64,30 @@ export type OrderView = {
   paidAt: string | null;
 };
 
+// Custom projects: the owner confirms the price before the customer can pay. The price can be
+// set or corrected only until a payment page has been opened for the order.
+export const quotableStatuses: OrderStatus[] = ["quote_requested", "awaiting_payment"];
+export const canConfirmQuote = (o: { kind: string; status: OrderStatus }) => o.kind === "custom" && quotableStatuses.includes(o.status);
+export const quoteAmountSchema = z.string().trim()
+  .regex(/^\d{1,7}(\.\d{1,2})?$/, "Enter a price such as 1500 or 1500.00")
+  .refine((v) => Number(v) > 0, "Enter a price above zero");
+
+export type QuoteRequestView = {
+  id: string;
+  reference: string;
+  token: string;
+  createdAt: string;
+  name: string;
+  email: string;
+  phone: string;
+  serviceTitle: string;
+  description: string;
+  currency: Currency;
+  requestedAmount: number | null;
+  amount: number | null;
+  status: OrderStatus;
+};
+
 export const payableStatuses: OrderStatus[] = ["awaiting_payment", "pending", "failed", "expired"];
 
 export type PaymentEvent = {

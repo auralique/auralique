@@ -8,6 +8,13 @@
       "when": 1797078027925,
       "tag": "0000_create_payments",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797343229018,
+      "tag": "0001_owner_roles_for_quotes",
+      "breakpoints": true
     }
   ]
 }

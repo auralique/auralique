@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { verifyBachsSignature } from "@/lib/bachs-signature.server";
-import { applyPaymentEvent, corridorsFor, orderInputSchema, type OrderSnapshot } from "@/lib/payments";
+import { applyPaymentEvent, canConfirmQuote, corridorsFor, orderInputSchema, quoteAmountSchema, type OrderSnapshot, type OrderStatus } from "@/lib/payments";
 
 const secret = "whsec_test";
 const body = '{"id":"evt_1","type":"collection.succeeded"}';
@@ -65,5 +65,21 @@ describe("checkout input", () => {
     expect(orderInputSchema.safeParse({ ...valid, mode: "fixed" }).success).toBe(false);
     expect(orderInputSchema.safeParse({ ...valid, currency: "GHS" }).success).toBe(false);
     expect(orderInputSchema.safeParse({ ...valid, currency: "NGN" }).success).toBe(false);
+  });
+});
+
+describe("custom project quotes", () => {
+  it("lets the owner price a custom project only before the customer starts paying", () => {
+    expect(canConfirmQuote({ kind: "custom", status: "quote_requested" })).toBe(true);
+    expect(canConfirmQuote({ kind: "custom", status: "awaiting_payment" })).toBe(true);
+    for (const status of ["pending", "paid", "failed", "expired", "underpaid", "review"] satisfies OrderStatus[]) {
+      expect(canConfirmQuote({ kind: "custom", status })).toBe(false);
+    }
+    expect(canConfirmQuote({ kind: "fixed", status: "awaiting_payment" })).toBe(false);
+  });
+  it("accepts only a positive price with at most two decimals", () => {
+    expect(quoteAmountSchema.safeParse("1500").success).toBe(true);
+    expect(quoteAmountSchema.safeParse("1500.50").success).toBe(true);
+    for (const bad of ["0", "0.00", "-5", "12.345", "abc", "", "$100"]) expect(quoteAmountSchema.safeParse(bad).success).toBe(false);
   });
 });
