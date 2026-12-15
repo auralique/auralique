@@ -20,3 +20,4 @@
 - Payments run through Bachs hosted checkout: prices come from the service_packages table, orders are written only by server code, and only a signature-verified webhook event with the exact order amount marks an order paid — never the browser return.
 
 - Checkout offers only the currencies in `offeredCurrencies` and the services in `checkoutServices` (src/lib/payments.ts); the server schema enforces both, so hiding a currency in the form alone is never enough.
+- Keep the paid audit checkout entry in BookingModal's selection stage beside the free strategy call, rather than standalone homepage or header audit buttons, so booking is the shared entry point.

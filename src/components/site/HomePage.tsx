@@ -1,8 +1,7 @@
-import { Link, useLocation } from "@tanstack/react-router";
+import { useLocation } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Plus, Mail, Instagram, Linkedin } from "lucide-react";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Header } from "@/components/site/Header";
-import { Button } from "@/components/ui/button";
 import { BookingModal } from "@/components/site/BookingModal";
 import { PlatformLogos } from "@/components/site/PlatformLogos";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
@@ -129,8 +128,7 @@ export function HomePage() {
               <p className="mt-6 max-w-xl leading-relaxed text-primary-foreground/85">
                 From beauty brand identity and Shopify store development to Amazon and Faire marketplace management, digital advertising and customer retention, AURALIQUE brings every part of your digital commerce growth together for brands internationally.
               </p>
-              <div className="mt-9 flex flex-col flex-wrap gap-3 sm:flex-row">
-                <Button asChild variant="secondary" className="h-12 rounded-md px-6 font-semibold"><Link to="/checkout">Audit Store <ArrowUpRight size={16} /></Link></Button>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <button type="button" onClick={openBooking} className="btn-inverse">Book a strategy call <ArrowRight size={16} /></button>
                 <a href="#services" onClick={() => trackEvent("service_section_click")} className="btn-ghost-light">Explore our services</a>
               </div>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { X, ArrowLeft, ArrowRight, Loader2, CalendarCheck, ExternalLink } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
@@ -228,6 +229,15 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
               <button type="button" onClick={() => setStage("step1")} className="btn-primary mt-8">
                 Schedule a strategy call <ArrowRight size={14} />
               </button>
+            </div>
+            <div className="mt-6 rounded-2xl border border-border p-8 transition-colors hover:border-primary">
+              <p className="eyebrow text-primary">02 / An audit</p>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <h3 className="display text-2xl md:text-3xl">Consultation / Store Audit</h3>
+                <span className="eyebrow rounded-full border border-primary px-4 py-1.5 text-primary">Paid service</span>
+              </div>
+              <p className="mt-3 text-muted-foreground">Choose a consultation or audit of your existing account. View the package and complete your payment securely at checkout.</p>
+              <Link to="/checkout" onClick={onClose} className="btn-primary mt-8">Continue to audit payment <ArrowRight size={14} /></Link>
             </div>
           </div>
         )}
