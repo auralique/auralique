@@ -100,7 +100,7 @@ function RequestCard({ request: r }: { request: QuoteRequestView }) {
   return (
     <article aria-label={`Request ${r.reference}`} className="rounded-2xl border border-border bg-background p-6 sm:p-8">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-semibold text-plum">{r.reference}</h2>
+        <p role="heading" aria-level={2} className="font-semibold text-plum">{r.reference}</p>
         <span className="eyebrow text-primary">{statusLabels[r.status]}</span>
       </div>
       <dl className="mt-4 divide-y divide-border border-y border-border">
