@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { nav, services } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { useDialogFocus } from "@/hooks/use-dialog-focus";
@@ -91,7 +93,7 @@ export function Header({ onOpenBooking }: { onOpenBooking: () => void }) {
           </ul>
         </nav>
         <div className="flex items-center justify-end gap-3">
-          <button type="button" onClick={onOpenBooking} className="btn-primary hidden whitespace-nowrap !px-5 !py-3 lg:inline-flex">Book a strategy call</button>
+          <Button asChild className="hidden h-11 rounded-md px-5 font-semibold lg:inline-flex"><Link to="/checkout">Audit Store <ArrowUpRight size={16} /></Link></Button>
           <button
             type="button"
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border text-plum lg:hidden"
@@ -113,6 +115,9 @@ export function Header({ onOpenBooking }: { onOpenBooking: () => void }) {
               </li>
             ))}
             <li className="pt-8">
+              <Button asChild className="h-12 w-full rounded-md font-semibold"><Link to="/checkout" onClick={() => setOpen(false)}>Audit Store <ArrowUpRight size={16} /></Link></Button>
+            </li>
+            <li className="pt-3">
               <button type="button" onClick={() => { setOpen(false); onOpenBooking(); }} className="btn-primary w-full">Book a strategy call</button>
             </li>
             <li className="eyebrow pt-8 text-center text-[0.6rem] text-plum/50">Growth, Elevated.</li>
